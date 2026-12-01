@@ -5,8 +5,6 @@ using UnityEngine.Events;
 public class RollController : MonoBehaviour
 {
     [SerializeField]
-    private InputController inputController;
-    [SerializeField]
     private UnityEvent onRoll;
     [SerializeField]
     private float rollDuration = 1f;
@@ -28,13 +26,14 @@ public class RollController : MonoBehaviour
         canRoll = true;
     }
 
-    private void Update()
+    public void TryRoll()
     {
-        if(canRoll &&! isRolling && inputController.Roll)
+        if(canRoll && !isRolling)
         {
             Roll();
         }
     }
+
     private void Roll()
     {
         rollCollider.enabled = true;
