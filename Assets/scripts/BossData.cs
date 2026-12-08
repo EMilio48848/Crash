@@ -19,4 +19,11 @@ public class BossData : ScriptableObject
     public string damageSound;
     public string deathSound;
     public string stunSound;
+    [SerializeField][Range(0f, 1f)]
+    private float stunProbability;
+
+    public bool CanBeStunned
+    {
+        get{return Random.value <= stunProbability; }
+    }
 }

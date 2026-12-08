@@ -1,6 +1,6 @@
-using System;
 using System.Collections;
 using UnityEngine;
+public enum BossState {Idle, Chasing, Attacking, Stun, Damage, Dead}
 
 public class Boss : MonoBehaviour
 {
@@ -8,26 +8,44 @@ public class Boss : MonoBehaviour
     private BossData bossData;
     [SerializeField]
     private Animator characterAnimator;
-    public enum BossState{Idle, Chasing, Attacking, Stun, Damage, Dead}
     private BossState currentState;
     public BossState CurrentState => currentState;
     private AgentFollow agentFollow;
     private Transform player;
     private PlayerCollision playerCollision;
+    private Health health;
 
     private void Awake()
     {
         agentFollow = GetComponent<AgentFollow>();
+        health = GetComponent<Health>();
+        health.SetMaxHealth(bossData.maxHealth);
         currentState = BossState.Idle;
+    }
+
+    private void Start()
+    {
+        health.Initialize();
         SoundManager.instance.Play(bossData.appearSound);
     }
 
     public void SetTarget(Transform target)
     {
+        if(player !=null) return;
         player = target;
         agentFollow.SetTarget(target);
         currentState = BossState.Chasing;
         playerCollision = player.GetComponent<PlayerCollision>();
+    }
+
+    public void RemoveTarget()
+    {
+        StopAllCoroutines();
+        player = null;
+        agentFollow.Stop();
+        agentFollow.SetTarget(null);
+        currentState = BossState.Idle;
+        characterAnimator.CrossFade("Idle", 0.1f);
     }
 
     private void Update()
@@ -35,6 +53,10 @@ public class Boss : MonoBehaviour
         if(currentState == BossState.Chasing)
         {
             CheckPlayerDistance();
+        }
+        if(currentState == BossState.Chasing)
+        {
+            transform.LookAt(new Vector3(player.position.x, transform.position.y, player.position.z));
         }
     }
 
@@ -55,14 +77,22 @@ public class Boss : MonoBehaviour
 
     private IEnumerator Attack()
     {
-        characterAnimator.CrossFade("Atack", 0.1f);
+        characterAnimator.CrossFade("Attack", 0.1f);
         yield return new WaitForSeconds(bossData.attackTime);
         if(IsPLayerInRange(bossData.damageRange))
         {
+            PoolManager.Instance.GetObject(bossData.attackParticles, player.position);
             playerCollision.TryHitPlayer();
         }
         yield return characterAnimator.WaitForCurrentAnimation();
-        StartCoroutine(Stun());
+        if(bossData.CanBeStunned)
+        {
+            StartCoroutine(Stun());
+        }
+        else
+        {
+            SetChase();
+        }
     }
 
     private IEnumerator Stun()
