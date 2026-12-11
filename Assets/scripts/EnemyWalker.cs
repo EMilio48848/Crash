@@ -24,6 +24,7 @@ public class EnemyWalker : Enemy
     {
         if(!isAlive) return;
         transform.position = Vector3.MoveTowards(transform.position, targetPosition, speed * Time.deltaTime);
+        UpdateDirection();
         if(Vector3.Distance(transform.position, targetPosition) < 0.1f)
         {
             TurnAround();
@@ -36,6 +37,7 @@ public class EnemyWalker : Enemy
         if (direction.magnitude <= 0.001f) return;
         Quaternion targetRotation = Quaternion.LookRotation(direction);
         transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
+    
     }
     private void TurnAround()
     {

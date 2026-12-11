@@ -10,6 +10,8 @@ public class PauseScreen : MonoBehaviour
 
     public void Show()
     {
+        if(isActive) return;
+        isActive = true;
         SoundManager.instance.Play(soundName);
         Pause();
         animator.Play("Show");

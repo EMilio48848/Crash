@@ -5,14 +5,14 @@ using UnityEngine.Events;
 
 public class PlayerCollision : MonoBehaviour
 {
-    [SerializeField]
-    private UnityEvent<int> onCoinsCollected;
-    [SerializeField]
-    private UnityEvent onContinueCollected;
-    [SerializeField]
-    private UnityEvent onLevelGameCollected;
-    [SerializeField]
-    private UnityEvent onMaskCollected;
+      [SerializeField]
+      private UnityEvent<int> onCoinsCollected;
+      [SerializeField]
+      private UnityEvent onContinueCollected;
+      [SerializeField]
+      private UnityEvent onLevelGameCollected;
+      [SerializeField]
+      private UnityEvent onMaskCollected;
     [SerializeField]
     private UnityEvent<Transform> onEnemyHit;
     [SerializeField]
@@ -21,6 +21,8 @@ public class PlayerCollision : MonoBehaviour
     private UnityEvent onFall;
     [SerializeField]
     private UnityEvent<Transform> onCheckpointCollected;
+    [SerializeField]
+    private UnityEvent onSpecialJump;
     [SerializeField]
     private RollController rollController;
     private Invincibility invincibility;
@@ -150,6 +152,17 @@ public class PlayerCollision : MonoBehaviour
                         if(boss.CurrentState != BossState.Dead && boss.CurrentState != BossState.Damage)
                         {
                               TryHitPlayer();
+                        }
+                  }
+            }
+            else if(collider.CompareTag("Trampoline"))
+            {
+                  if(IsCharacterOnTop(hit))
+                  {
+                        onSpecialJump?.Invoke();
+                        if(collider.TryGetComponent(out Animator animator))
+                        {
+                              animator.Play("Jump", 0, 0f);
                         }
                   }
             }

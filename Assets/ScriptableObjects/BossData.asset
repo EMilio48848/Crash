@@ -15,17 +15,17 @@ MonoBehaviour:
   attackParticles: {fileID: 8192522417894270548, guid: fb58adb72344f8d4caa1eb4d5768b783, type: 3}
   hitParticles: {fileID: 7700242658779245193, guid: 2657d0944a974114a84e9f3c58522482, type: 3}
   deathParticles: {fileID: 3683159912039873620, guid: c5890b10023a05944a2d56ce8d7030ae, type: 3}
-  stunParticles: {fileID: 3002530487882970936, guid: d016d19c784dabd4182cd41df54dadb9, type: 3}
+  stunParticles: {fileID: 5740158756492869706, guid: d016d19c784dabd4182cd41df54dadb9, type: 3}
   maxHealth: 3
   attackRange: 3.5
   damageRange: 4
   moveSpeed: 5
   attackTime: 1.5
-  stunTime: 4
+  stunTime: 7
   appearSound: Apear
   chaseSound: Chase
   attackSound: Attack (2)
   damageSound: Damage
   deathSound: Death
   stunSound: Stun
-  stunProbability: 0.5
+  stunProbability: 0.71
